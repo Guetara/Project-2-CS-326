@@ -2,7 +2,7 @@ package problems;
 
 import java.util.Arrays;
 import java.util.Random;
-
+/*
 public class TSP implements Problem<int[]>{
 
     private final int N;
@@ -44,3 +44,5 @@ public class TSP implements Problem<int[]>{
     }
 
 }
+
+ */
