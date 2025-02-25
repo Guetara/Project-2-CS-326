@@ -33,6 +33,7 @@ public abstract class GeneticAlgorithm<G> {
         }
         Individual<G> selected = null;
         do {
+            //System.out.println(sum);
             double v = new Random().nextDouble(sum);
             double cumulativeSum = 0;
             for(Individual<G> i : population){
@@ -46,6 +47,13 @@ public abstract class GeneticAlgorithm<G> {
 
         return selected;
     }
+
+    /*
+    public Individual<G> tournamentSelect() {
+
+    }
+
+     */
 
     /**
      * Produce an offspring

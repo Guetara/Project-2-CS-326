@@ -47,32 +47,38 @@ public class TSP implements Problem<int[]>{
         int temp = current[index1];
         current[index1] = current[index2];
         current[index2] = temp;
-        
+
         return current;
     }
 
     public double cost(int[] state){
-        int conflicts = 0;
-        for(int i=0; i<size-1; i++){
-            for(int j=i+1; j<size; j++){
-                //checking all the row conflicts
-                if(state[i] == state[j]){
-                    conflicts++;
-                }
-                //check all the diagonal conflicts
-                if(Math.abs(state[i]-state[j]) == Math.abs(i-j)){
-                    conflicts++;
-                }
-            }
+        int totalCost = 0;
+
+        for(int i = 0; i < state.length - 1; i++) {
+            totalCost += MAP.distanceMatrix()[state[i] - 1][state[i + 1] - 1];
+            System.out.println(state[i] + " " + state[i + 1]);
+            //System.out.println(totalCost);
         }
-        return conflicts;
+
+        return totalCost;
     }
 
     public int[] getInitState() {
         Random rand = new Random();
         int[] state = new int[size];
-        for(int i = 0; i < size; i++) {
-            state[i] =  rand.nextInt(size);
+        int randInt;
+        boolean notPopulated = true;
+        int i = 1;
+
+        while (notPopulated) {
+            randInt = rand.nextInt(size);
+            if (state[randInt] == 0) {
+                state[randInt] = i;
+                i++;
+            }
+            if (i > size) {
+                notPopulated = false;
+            }
         }
         return state;
     }
@@ -84,7 +90,6 @@ public class TSP implements Problem<int[]>{
             System.out.print(state[i] + " ");
         }
         System.out.println();
-        System.out.println("Cost: " + cost(state));
     }
 
 }
