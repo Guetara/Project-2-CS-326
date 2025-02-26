@@ -48,8 +48,12 @@ public abstract class GeneticAlgorithm<G> {
         return selected;
     }
 
+    //Tournament Select
     /*
-    public Individual<G> tournamentSelect() {
+    public Individual<G> select(
+        List<Individual<G>> population,
+        Individual<G> indiv) {
+
 
     }
 

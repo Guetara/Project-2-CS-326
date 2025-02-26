@@ -32,7 +32,8 @@ public class GA_TSP extends GeneticAlgorithm<int[]> {
             endPos = t;
         }
         //First, copy the entire parent 1 chromosome to child.
-        int[] childChromosome = Arrays.copyOf(p.getChromosome(), p.getChromosome().length);
+        int[] childChromosome = new int[size];
+        Arrays.fill(childChromosome, -1);
         //Next, copy those genes before startPos and after endPos from parent 2 chromosome to child.
         for (int i = startPos; i <= endPos; i++) {
             childChromosome[i] = p.getChromosome()[i];
@@ -75,9 +76,9 @@ public class GA_TSP extends GeneticAlgorithm<int[]> {
     public static void main(String[] args) {
         int MAX_GEN = 500;
         double MUTATION_RATE = 0.1;
-        int POPULATION_SIZE = 500;
+        int POPULATION_SIZE = 10000;
         double ELITISM = 0.2;
-        int SIZE = 6;
+        int SIZE = 26;
 
         TSP problem = new TSP(SIZE);
         GA_TSP agent = new GA_TSP(MAX_GEN, MUTATION_RATE, ELITISM, problem);
