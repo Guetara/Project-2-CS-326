@@ -20,9 +20,11 @@ public class GA_TSP extends GeneticAlgorithm<int[]> {
     public Individual<int[]> reproduce(Individual<int[]> p, Individual<int[]> q) {
         // Select a random portion of parent1's chromosome by
         // randomly generating the start and the end positions.
+        int size = p.getChromosome().length;
         Random r = new Random();
-        int startPos = r.nextInt(p.getChromosome().length);
-        int endPos = r.nextInt(p.getChromosome().length);
+        int startPos = r.nextInt(size);
+        int endPos = r.nextInt(size);
+        boolean contains = false;
         //If startPos is greater than endPos, swap them
         if(startPos > endPos) {
             int t = startPos;
@@ -32,12 +34,22 @@ public class GA_TSP extends GeneticAlgorithm<int[]> {
         //First, copy the entire parent 1 chromosome to child.
         int[] childChromosome = Arrays.copyOf(p.getChromosome(), p.getChromosome().length);
         //Next, copy those genes before startPos and after endPos from parent 2 chromosome to child.
-        for(int i = 0; i < startPos; i++) {
-            //TODO: Make it so it omits any of the genes that are already copied from parent 1
-            childChromosome[i] = q.getChromosome()[i];
+        for (int i = startPos; i <= endPos; i++) {
+            childChromosome[i] = p.getChromosome()[i];
         }
-        for(int i = endPos + 1; i < q.getChromosome().length; i++) {
-            childChromosome[i] = q.getChromosome()[i];
+
+        int index = (endPos + 1) % size;
+        for (int gene : q.getChromosome()) {
+            contains = false;
+            for (int element : childChromosome) {
+                if (element == gene) {
+                    contains = true;
+                }
+            }
+            if(!contains) {
+                childChromosome[index] = gene;
+                index = (index + 1) % size;
+            }
         }
         return new Individual<>(childChromosome, calcFitnessScore(childChromosome));
     }
@@ -61,11 +73,11 @@ public class GA_TSP extends GeneticAlgorithm<int[]> {
     }
 
     public static void main(String[] args) {
-        int MAX_GEN = 50;
+        int MAX_GEN = 500;
         double MUTATION_RATE = 0.1;
         int POPULATION_SIZE = 500;
         double ELITISM = 0.2;
-        int SIZE = 5;
+        int SIZE = 6;
 
         TSP problem = new TSP(SIZE);
         GA_TSP agent = new GA_TSP(MAX_GEN, MUTATION_RATE, ELITISM, problem);

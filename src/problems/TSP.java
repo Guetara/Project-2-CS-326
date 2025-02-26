@@ -9,8 +9,6 @@ public class TSP implements Problem<int[]>{
 
     private final Sample MAP;
     private final int size;
-    private final ArrayList<int[]> foundList = new ArrayList<>();
-    private long sizeFactorial;
 
     public TSP(int size) {
 
@@ -34,16 +32,10 @@ public class TSP implements Problem<int[]>{
                 System.out.println("Wrong map size; Choose from: 5, 6, 17, or 26.");
                 exit(1);
         }
-        sizeFactorial = 1;
-        for (int i = 1; i<= size; i++) {
-            sizeFactorial *= i;
-        }
     }
 
     public int[] generateNewState(int[] current) {
         Random rand = new Random();
-
-        boolean notNewState;
         int index1 = rand.nextInt(size);
         int index2;
         int[] newState = new int[size];
@@ -56,34 +48,19 @@ public class TSP implements Problem<int[]>{
             index2 = rand.nextInt(size);
         } while (index2 == index1);
 
-            do {
-                int temp = newState[index1];
-                newState[index1] = newState[index2];
-                newState[index2] = temp;
-
-                if (foundList.contains(newState)) {
-                    notNewState = true;
-                } else {
-                    notNewState = false;
-                }
-            } while (notNewState);
-
-            foundList.add(newState);
+        int temp = newState[index1];
+        newState[index1] = newState[index2];
+        newState[index2] = temp;
 
             return newState;
     }
 
     public double cost(int[] state){
         int totalCost = 0;
-
-        if (foundList.size() == sizeFactorial) {
-            totalCost = -1;
-        }
-        else {
             for (int i = 0; i < state.length - 1; i++) {
                 totalCost += MAP.distanceMatrix()[state[i] - 1][state[i + 1] - 1];
             }
-        }
+            totalCost += MAP.distanceMatrix()[state[size -1] - 1][state[0] - 1];
 
         return totalCost;
     }
@@ -105,7 +82,6 @@ public class TSP implements Problem<int[]>{
                 notPopulated = false;
             }
         }
-        foundList.add(state);
         return state;
     }
 
@@ -121,7 +97,6 @@ public class TSP implements Problem<int[]>{
         for (int i = 0; i < state.length - 1; i++) {
             totalCost += MAP.distanceMatrix()[state[i] - 1][state[i + 1] - 1];
         }
-        System.out.println("Cost: " + totalCost);
     }
 
 }
