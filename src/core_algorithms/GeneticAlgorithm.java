@@ -24,6 +24,8 @@ public abstract class GeneticAlgorithm<G> {
      * The probability of an individual being selected
      * is proportional to their fitness score
      */
+
+       /*
     public Individual<G> select(
             List<Individual<G>> population,
             Individual<G> indiv){
@@ -48,16 +50,35 @@ public abstract class GeneticAlgorithm<G> {
         return selected;
     }
 
-    //Tournament Select
-    /*
+    */
+
+
+       //Tournament Select
+
     public Individual<G> select(
         List<Individual<G>> population,
         Individual<G> indiv) {
+        int K = 6;
+        Individual<G> best;
+        Random r = new Random();
 
+        List<Individual<G>> tournamentPopulation = new ArrayList<>(K);
 
+        for (int i = 0; i < K; i++) {
+            int index = r.nextInt(population.size());
+
+            tournamentPopulation.add(population.get(index));
+        }
+
+        best = tournamentPopulation.getFirst();
+        for(int i = 1; i < K; i++) {
+            if(best.getFitnessScore() < tournamentPopulation.get(i).getFitnessScore()) {
+                best = tournamentPopulation.get(i);
+            }
+        }
+
+        return best;
     }
-
-     */
 
     /**
      * Produce an offspring

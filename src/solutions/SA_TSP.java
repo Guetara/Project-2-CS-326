@@ -14,7 +14,7 @@ public class SA_TSP extends SimulatedAnnealing<int[]> {
     public double schedule(long time, double temp) { return temp*(1-time/(double)MAX_TIME); }
 
     public static void main(String[] args) {
-        SA_TSP agent = new SA_TSP(new TSP(26));
+        SA_TSP agent = new SA_TSP(new TSP(6));
         agent.search();
     }
 }

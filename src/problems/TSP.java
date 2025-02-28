@@ -52,7 +52,7 @@ public class TSP implements Problem<int[]>{
         newState[index1] = newState[index2];
         newState[index2] = temp;
 
-            return newState;
+        return newState;
     }
 
     public double cost(int[] state){
@@ -88,15 +88,11 @@ public class TSP implements Problem<int[]>{
     public double goalCost() { return -1;}
 
     public void printState(int[] state) {
-        int totalCost = 0;
 
         for (int i = 0; i < size; i++) {
             System.out.print(state[i] + " ");
         }
         System.out.println();
-        for (int i = 0; i < state.length - 1; i++) {
-            totalCost += MAP.distanceMatrix()[state[i] - 1][state[i + 1] - 1];
-        }
     }
 
 }
